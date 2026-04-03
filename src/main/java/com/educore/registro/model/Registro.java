@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 public class Registro {
@@ -19,12 +20,14 @@ public class Registro {
     private String curso;
 
     @NotBlank
+    @Pattern(regexp = "activo|pendiente|deserto", message = "Estado inválido solo acepta (activo, pendiente o deserto).")
     private String estado;
 
     @NotBlank
     private String fechaIngreso;
 
     @NotBlank
+    @Pattern(regexp = "online|presencial", message = "Modalidad inválida solo acepta (online o presencial).")
     private String modalidad;
 
     public Registro() {
