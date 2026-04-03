@@ -42,6 +42,7 @@ public class RegistroController {
         registroService.eliminarPorId(id);
     }
 
+    //Este metodo permite buscar por el "estado" del individuo: activo, pendiente y deserto.
     @GetMapping("/estado/{estado}")
     public List<Registro> listarPorEstado(@PathVariable String estado){
         return registroService.buscarPorEstado(estado);

@@ -10,6 +10,7 @@ import jakarta.validation.constraints.Pattern;
 @Entity
 public class Registro {
     @Id
+    //Genera automáticamente un ID único para cada registro para no hacerlo manualmente.
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long id;
 
@@ -20,6 +21,7 @@ public class Registro {
     private String curso;
 
     @NotBlank
+    //Esto entrega error 400, te obliga a poner si o si activo, pendiente o deserto, no acepta otro valor.
     @Pattern(regexp = "activo|pendiente|deserto", message = "Estado inválido solo acepta (activo, pendiente o deserto).")
     private String estado;
 
@@ -27,6 +29,7 @@ public class Registro {
     private String fechaIngreso;
 
     @NotBlank
+    //Esto entrega error 400, te obliga a poner si o si online o presencial, no acepta otro valor.
     @Pattern(regexp = "online|presencial", message = "Modalidad inválida solo acepta (online o presencial).")
     private String modalidad;
 

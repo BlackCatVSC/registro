@@ -53,6 +53,9 @@ public class RegistroService {
         registroRepository.deleteById(id);
     }
 
+    //Método para buscar por el estado del individuo: activo, pendiente y deserto.
+    //Utiliza el repository para consultar la base de datos automáticamente
+    //y retorna una lista de registros que coincidan con el estado ingresado
     public List<Registro> buscarPorEstado(String estado){
         return registroRepository.findByEstado(estado);
     }
